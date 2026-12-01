@@ -96,6 +96,11 @@ omp plugin install github:HexRaysSA/ida-mcp#latest
 omp plugin upgrade
 ```
 
+OMP loads the IDA tools on demand by default, as it does for other extension
+tools: the model sees their names and fetches a tool's schema when it needs
+one, so the six definitions are not sent with every request. Pass
+`omp --ida-tools-essential` to send them up front for a session.
+
 #### Other agents
 
 Configure a regular stdio MCP server in your MCP JSON configuration:
